@@ -1,0 +1,36 @@
+services:
+  web:
+    build: ./docker/php
+    container_name: hvwa_web
+    ports:
+      - "8080:80"
+    volumes:
+      - ./public:/var/www/html
+      - ./config:/var/www/config
+      - uploads_data:/var/www/html/public/uploads
+    depends_on:
+      - db
+    networks:
+      - hvwa-network
+
+  db:
+    image: mysql:8.0
+    container_name: hvwa_db
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: hvwa_rootpassword
+      MYSQL_DATABASE: hvwa
+      MYSQL_USER: hvwa_user
+      MYSQL_PASSWORD: hvwa_pass
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./database:/docker-entrypoint-initdb.d
+    networks:
+      - hvwa-network
+
+volumes:
+  db_data:
+  uploads_data:
+
+networks:
+  hvwa-network:
