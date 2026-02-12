@@ -36,14 +36,14 @@ HVWA is designed to help students:
 - Docker Compose
 
 Check installation:
-`docker --version`
-`docker compose version`
+- `docker --version`
+- `docker compose version`
 If not installed, do:
-`sudo apt update`
-`sudo apt install -y docker.io docker-compose-plugin`
-`sudo systemctl enable docker`
-`sudo systemctl start docker`
-`sudo usermod -aG docker $USER`
+- `sudo apt update`
+- `sudo apt install -y docker.io`
+- `sudo systemctl enable docker`
+- `sudo systemctl start docker`
+- `sudo usermod -aG docker $USER`
 
 2. Clone the Repository
 `git clone https://github.com/Jodi-Therson/hvwa.git`
